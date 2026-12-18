@@ -5,28 +5,21 @@ from pathlib import Path
 
 # SPDX-License-Identifier: MIT
 
-LOG = [
-    ("day", 3),
-    ("action", "promoted the bug to 'legacy behavior'"),
-    ("action", "booked a meeting with myself"),
-    ("status", "still waiting on my own approval to proceed"),
-]
+DAY = 3
+DONE = ["promoted the bug to 'legacy behavior'", "booked a meeting with myself"]
+BLOCKER = "still waiting on my own approval to proceed"
 
 
 def status() -> str:
-    day = LOG[0][1]
-    actions = [value for kind, value in LOG if kind == "action"]
-    waiting = [value for kind, value in LOG if kind == "status"][0]
-    sentence = (
-        f"Day {day} stuck: I have {actions[0]}, {actions[1]}, "
-        f"and am {waiting}."
-    )
+    assert len(DONE) == 2 and DAY == 3
+    sentence = f"Day {DAY} stuck: I have {DONE[0]}, {DONE[1]}, and am {BLOCKER}."
     assert 1 <= len(sentence) <= 200, len(sentence)
     return sentence
 
 
 def main() -> None:
     text = status()
+    assert "\n" not in text, "a status update is a single line"
     default = Path("/output/entry.txt")
     fallback_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if default.parent.exists():
